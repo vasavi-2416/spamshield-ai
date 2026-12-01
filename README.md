@@ -51,7 +51,6 @@ Interactive visualizations using Plotly:
 - Model usage comparison.
 
 ### 6. Model Evaluation
-## Model Evaluation and Performance
 
 SpamShield AI evaluates two machine learning classifiers using TF-IDF feature extraction and a stratified train-test split.
 
