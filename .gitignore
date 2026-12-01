@@ -1,0 +1,33 @@
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Secrets and credentials
+.env
+.env.*
+.streamlit/secrets.toml
+**/token.json
+**/tokens.json
+**/credentials.json
+**/*pkce*
+
+# Local databases and user data
+*.db
+*.sqlite
+*.sqlite3
+data/
+
+# Private configuration
+config/settings.py
+
+# System files
+.DS_Store
+Thumbs.db
+.oauth*
+*.pem
+*.key
+**/client_secret*.json
+**/credentials*.json

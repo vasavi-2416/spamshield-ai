@@ -1,0 +1,58 @@
+{
+  "dataset_filename": "mail_data(1).csv",
+  "dataset_total_samples": 5572,
+  "dataset_unique_samples": 5158,
+  "train_samples": 4126,
+  "test_samples": 1032,
+  "naive_bayes": {
+    "accuracy": 0.9641472868217055,
+    "precision": 1.0,
+    "recall": 0.7109375,
+    "f1_score": 0.8310502283105022,
+    "confusion_matrix": [
+      [
+        904,
+        0
+      ],
+      [
+        37,
+        91
+      ]
+    ],
+    "true_negatives": 904,
+    "false_positives": 0,
+    "false_negatives": 37,
+    "true_positives": 91,
+    "accuracy_pct": 96.41,
+    "precision_pct": 100.0,
+    "recall_pct": 71.09,
+    "f1_pct": 83.11
+  },
+  "logistic_regression": {
+    "accuracy": 0.9573643410852714,
+    "precision": 0.9883720930232558,
+    "recall": 0.6640625,
+    "f1_score": 0.794392523364486,
+    "confusion_matrix": [
+      [
+        903,
+        1
+      ],
+      [
+        43,
+        85
+      ]
+    ],
+    "true_negatives": 903,
+    "false_positives": 1,
+    "false_negatives": 43,
+    "true_positives": 85,
+    "accuracy_pct": 95.74,
+    "precision_pct": 98.84,
+    "recall_pct": 66.41,
+    "f1_pct": 79.44
+  },
+  "best_model": "naive_bayes",
+  "best_model_name": "Naive Bayes",
+  "selection_reason": "Selected based on higher F1-Score (0.8311 vs 0.7944)."
+}
