@@ -86,30 +86,33 @@ It also includes a model retraining pipeline.
 ```text
 spamshield-ai/
 │
+├── .streamlit/
 ├── app.py
-├── pages/
-├── ml/
-├── threat/
-├── gmail/
-├── database/
 ├── components/
+├── database/
+├── gmail/
+├── ml/
 ├── models/
-│   ├── tfidf_vectorizer.pkl
-│   ├── naive_bayes_model.pkl
 │   ├── logistic_regression_model.pkl
-│   └── model_metrics.json
-│
+│   ├── model_metrics.json
+│   ├── naive_bayes_model.pkl
+│   └── tfidf_vectorizer.pkl
+├── pages/
 ├── services/
 ├── src/
-├── tests/
-├── assets/
-├── .streamlit/
-├── requirements.txt
+├── threat/
+│
+├── test_gmail_scanner_ui.py
+├── test_oauth_state_regression.py
 ├── test_pipeline.py
+├── requirements.txt
 ├── GOOGLE_OAUTH_SETUP.md
 ├── .gitignore
 └── README.md
 ```
+
+*Private credentials, OAuth tokens, local databases and personal email data are excluded from the public repository.*
+
 
 *Note: This structure describes the main application modules. Local databases, private credentials, OAuth tokens and personal email data are excluded from the public repository.*
 
