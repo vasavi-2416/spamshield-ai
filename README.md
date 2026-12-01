@@ -1,151 +1,175 @@
-# SpamShield AI — Secure Your Inbox 🛡️
+# SpamShield AI — AI-Powered Email Spam Detection
 
-**SpamShield AI** is an enterprise-grade AI email security application designed to protect personal and organizational inboxes against spam, fraudulent phishing solicitations, malicious URLs, domain spoofing, and social engineering attacks.
+SpamShield AI is a machine learning-based email security application designed to identify spam, suspicious messages, phishing patterns and potentially malicious URLs.
 
-Built with a clean, modern SaaS visual design, SpamShield AI provides real statistical machine learning and deterministic 9-vector heuristic threat intelligence.
+The application combines TF-IDF feature extraction, Multinomial Naive Bayes, Logistic Regression and a rule-based threat intelligence engine. It also provides Gmail read-only integration, email analysis, prediction history and interactive analytics.
 
----
+## Key Features
 
-## 🚀 Key Features
+### 1. Machine Learning-Based Spam Detection
+- TF-IDF text feature extraction.
+- Multinomial Naive Bayes classifier.
+- Logistic Regression classifier.
+- SAFE and SPAM prediction labels.
+- Confidence scores and class probabilities.
 
-1. **AI Spam Detection Engine**:
-   - TF-IDF feature extraction.
-   - Dual trained scikit-learn classifiers: **Multinomial Naive Bayes** and **Logistic Regression**.
-   - Generates prediction labels (`SAFE` or `SPAM`), real confidence scores (50–100%), and granular class probabilities.
+### 2. Threat Intelligence Analysis
+The application uses nine heuristic security checks:
 
-2. **Heuristic Threat Intelligence**:
-   - 9 security check vectors:
-     1. Suspicious Keywords (Urgency, Financial, Credentials, Security)
-     2. Urgency Indicators (Pressure tactics, time limits)
-     3. Phishing Patterns (Credential harvesting, OTP interception, deactivation threats)
-     4. Suspicious URLs (IP hostnames, high-risk TLDs like `.xyz`, `.tk`)
-     5. Shortened Links (`bit.ly`, `tinyurl.com`, `t.co`, etc.)
-     6. Suspicious Domains (Typosquatting & unverified hosts)
-     7. Sender Analysis (Display name spoofing & free webmail abuse)
-     8. Social Engineering Tactics (Authority pretexting, greed/opportunity)
-     9. Brand Impersonation (PayPal, Amazon, Apple, Microsoft, Netflix, Google, Chase, etc.)
-   - Deterministic 0–100 Risk Score.
-   - Categorical Threat Levels: `LOW` (0–29), `MEDIUM` (30–59), `HIGH` (60–79), `CRITICAL` (80–100).
-   - Contextual security recommendations.
+1. Suspicious keywords
+2. Urgency indicators
+3. Phishing patterns
+4. Suspicious URLs
+5. Shortened links
+6. Suspicious domains
+7. Sender analysis
+8. Social engineering tactics
+9. Brand impersonation
 
-3. **Gmail Integration (Read-Only)**:
-   - Google OAuth 2.0 with strict read-only scope (`https://www.googleapis.com/auth/gmail.readonly`).
-   - Zero credential or password storage in code.
-   - One-click inbox scanning with custom search filters (excluding spam/promotions/social or custom limits).
-   - Real-time email triage table with status badges.
+It generates a risk score, threat classification and contextual security recommendations.
 
-4. **Persistent Prediction History**:
-   - Local SQLite database (`data/spamshield.db`).
-   - Full-text search by sender, subject, or message content.
-   - Multi-parameter filters: Result type (`All`, `Safe`, `Spam`, `Suspicious`, `Phishing`), date range (`All Time`, `Last 7 Days`, `Last 30 Days`), and source (`Manual Analysis`, `Gmail Scanner`).
-   - Pagination and individual record inspection.
+### 3. Gmail Integration
+- Google OAuth 2.0 authentication.
+- Gmail read-only API scope.
+- Inbox scanning and email classification.
+- Email triage and risk identification.
 
-5. **Analytics & Insights**:
-   - Interactive Plotly charts:
-     - Email Classification Donut Chart
-     - Threat Categories Bar Chart
-     - Daily Scan & Spam Timeline Trend
-     - Confidence Score Distribution Histogram
-     - Model Usage Split
-   - Automated factual insights derived strictly from recorded data.
+**Privacy:** Gmail access uses the `gmail.readonly` scope. OAuth credentials and tokens should be configured locally and must not be committed to the repository.
 
-6. **Model Evaluation & Comparison**:
-   - Real metrics evaluated on 20% stratified test split (1,034 samples):
-     - Accuracy
-     - Precision
-     - Recall
-     - F1 Score
-   - Full 2x2 Confusion Matrices for both Naive Bayes and Logistic Regression.
-   - Recommended model determination with objective justification.
-   - On-demand retraining pipeline.
+### 4. Prediction History
+- SQLite-based local prediction history.
+- Search and filtering of previous analyses.
+- Date and source-based filters.
+- Individual prediction record inspection.
 
-7. **User Preferences & Security**:
-   - Default classifier selection.
-   - Configurable confidence alert threshold (50–95%).
-   - Threat intelligence toggle.
-   - Data retention controls and history purge.
-   - Clear privacy and security guarantees.
+### 5. Analytics Dashboard
+Interactive visualizations using Plotly:
+- Email classification distribution.
+- Threat category analysis.
+- Daily scanning trends.
+- Confidence score distribution.
+- Model usage comparison.
 
----
+### 6. Model Evaluation
+The application supports comparison of Naive Bayes and Logistic Regression using:
+- Accuracy
+- Precision
+- Recall
+- F1-score
+- Confusion matrices
 
-## 📁 Architecture & Modular Directory Structure
+It also includes a model retraining pipeline.
 
-```
-spamshield_ai/
+### 7. User Settings
+- Default classifier selection.
+- Confidence alert threshold.
+- Threat intelligence settings.
+- Data retention and history controls.
+
+## Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Programming Language | Python |
+| Machine Learning | Scikit-learn |
+| Feature Extraction | TF-IDF |
+| Models | Naive Bayes, Logistic Regression |
+| Data Processing | Pandas, NumPy |
+| Frontend | Streamlit |
+| Data Visualization | Plotly |
+| Database | SQLite |
+| Gmail Integration | Gmail API, Google OAuth 2.0 |
+| Model Serialization | Joblib |
+
+## Project Structure
+
+```text
+spamshield-ai/
 │
-├── app.py                         # Master application entrypoint (router, CSS, session init)
-│
-├── pages/                         # Core page views
-│   ├── dashboard.py               # Welcome banner, KPI cards, donut chart, threats, recent scans
-│   ├── analyze_message.py         # Email analysis form & AI Analysis Result card
-│   ├── gmail_scanner.py           # Read-only Gmail connection, scan controls, and results
-│   ├── threat_intelligence.py     # 9-vector heuristic threat inspection & recommendations
-│   ├── history.py                 # SQLite prediction history with search, filters & pagination
-│   ├── analytics.py               # Plotly charts, trends, distributions & factual insights
-│   ├── model_evaluation.py        # Naive Bayes vs Logistic Regression comparison & confusion matrices
-│   ├── settings.py                # Scanning preferences, display, history, Gmail, privacy
-│   └── about.py                   # System overview, capabilities, and version metadata
-│
-├── ml/                            # Machine learning pipeline
-│   ├── preprocessing.py           # Text cleaning, normalization, duplicate handling
-│   ├── train.py                   # TF-IDF vectorizer + MultinomialNB + LogisticRegression training
-│   ├── predict.py                 # Feature extraction, inference, confidence & probabilities
-│   └── evaluate.py                # Real scikit-learn metrics & confusion matrix computation
-│
-├── threat/                        # Threat Intelligence engine
-│   └── threat_analyzer.py         # 0-100 risk scoring, threat levels, 9 heuristic checks
-│
-├── gmail/                         # Gmail API & OAuth integration
-│   ├── oauth.py                   # Google OAuth 2.0 flow (gmail.readonly scope)
-│   ├── gmail_client.py            # Gmail API client builder & profile fetching
-│   └── scanner.py                 # Inbox retrieval, message parsing, and batch AI triage
-│
-├── database/                      # Persistent SQLite storage
-│   └── database.py                # SQLite connection, schemas, migrations & CRUD queries
-│
-├── components/                    # Reusable UI component layer
-│   ├── header.py                  # Global top header (search bar, notifications, user avatar VK)
-│   ├── sidebar.py                 # Standardized sidebar (logo, nav items with active purple state)
-│   ├── cards.py                   # Reusable stat cards, threat level badges, status tags
-│   ├── charts.py                  # Plotly donut, trend lines, threat bars, confusion heatmaps
-│   └── tables.py                  # Styled email tables with status badges & responsive layout
-│
-├── data/                          # Dataset & SQLite DB
-│   ├── spam.csv                   # SMS/email spam dataset (5,572 records)
-│   └── spamshield.db              # SQLite database (history, users, settings)
-│
-├── models/                        # Serialized ML artifacts
+├── app.py
+├── pages/
+├── ml/
+├── threat/
+├── gmail/
+├── database/
+├── components/
+├── models/
 │   ├── tfidf_vectorizer.pkl
 │   ├── naive_bayes_model.pkl
 │   ├── logistic_regression_model.pkl
 │   └── model_metrics.json
 │
-├── config/                        # Theme tokens, constants, defaults
-│   └── settings.py
-│
-├── requirements.txt               # Dependencies
-├── test_pipeline.py               # Automated pipeline verification test script
-└── README.md                      # Documentation
+├── services/
+├── src/
+├── tests/
+├── assets/
+├── .streamlit/
+├── requirements.txt
+├── test_pipeline.py
+├── GOOGLE_OAUTH_SETUP.md
+├── .gitignore
+└── README.md
 ```
+
+*Note: This structure describes the main application modules. Local databases, private credentials, OAuth tokens and personal email data are excluded from the public repository.*
+
+## Installation and Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/vasavi-2416/spamshield-ai.git
+cd spamshield-ai
+```
+
+### 2. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 3. Configure Gmail Integration (Optional)
+
+To use Gmail scanning:
+
+1. Create a Google Cloud project.
+2. Enable the Gmail API.
+3. Configure Google OAuth 2.0 credentials.
+4. Add the required credentials to your local `.streamlit/secrets.toml`.
+5. Follow `GOOGLE_OAUTH_SETUP.md` for configuration instructions.
+
+Never upload `secrets.toml`, OAuth tokens or private credentials.
+
+### 4. Run the Application
+
+```bash
+streamlit run app.py
+```
+
+Open the application in your browser:
+
+```text
+http://localhost:8501
+```
+
+## Research Contribution
+
+A research manuscript based on SpamShield AI was submitted to the *Journal of Intelligent Systems and Applied Data Science (JISADS)* in October 2026.
+
+The work focuses on:
+- Email spam classification using TF-IDF.
+- Comparison of Multinomial Naive Bayes and Logistic Regression.
+- Evaluation using standard classification metrics.
+
+**Manuscript status:** Submitted; editorial decision pending.
+
+## Author
+
+**Vasavi Kunchala**
+
+- GitHub: https://github.com/vasavi-2416
+- Project: https://github.com/vasavi-2416/spamshield-ai
 
 ---
 
-## 🛠️ Running the Application
-
-1. **Environment & Dependencies**:
-   Ensure dependencies from `requirements.txt` are installed:
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-2. **Run Pipeline Tests**:
-   Verify database, ML models, threat intelligence, and analytics:
-   ```bash
-   python test_pipeline.py
-   ```
-
-3. **Launch SpamShield AI**:
-   ```bash
-   streamlit run app.py
-   ```
-   Open your browser at `http://localhost:8501`. The application opens directly on the SpamShield AI dashboard.
+*SpamShield AI — Combining machine learning and heuristic threat analysis for email security.*
