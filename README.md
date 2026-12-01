@@ -51,14 +51,30 @@ Interactive visualizations using Plotly:
 - Model usage comparison.
 
 ### 6. Model Evaluation
-The application supports comparison of Naive Bayes and Logistic Regression using:
-- Accuracy
-- Precision
-- Recall
-- F1-score
-- Confusion matrices
+## Model Evaluation and Performance
 
-It also includes a model retraining pipeline.
+SpamShield AI evaluates two machine learning classifiers using TF-IDF feature extraction and a stratified train-test split.
+
+**Dataset Details**
+- Total samples: 5,572
+- Unique samples: 5,158
+- Training samples: 4,126
+- Testing samples: 1,032
+
+### Performance Comparison
+
+| Evaluation Metric | Multinomial Naive Bayes | Logistic Regression |
+|---|---:|---:|
+| Accuracy | 96.41% | 95.74% |
+| Precision | 100.00% | 98.84% |
+| Recall | 71.09% | 66.41% |
+| F1-score | 83.11% | 79.44% |
+
+### Best Model
+
+Multinomial Naive Bayes achieved the higher F1-score of 83.11%, compared with 79.44% for Logistic Regression. It was selected as the best-performing model based on this evaluation.
+
+The project also includes confusion matrix analysis and model comparison.
 
 ### 7. User Settings
 - Default classifier selection.
